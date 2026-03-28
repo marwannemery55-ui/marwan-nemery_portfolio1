@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<link href="css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+  :root {
+  --bg: #0a0a0a;
+  --bg2: #111111;
+  --accent: #00ff87;
+  --accent2: #00c4ff;
+  --text: #f0f0f0;
+  --muted: #888;
+  --card: #161616;
+  --border: rgba(255,255,255,0.07);
+}
+
+body{
+  background:#1e1e1e;
+  color:#ddd;
+  font-family: Arial, sans-serif;
+}
+#navbar{
+    margin:1rem 0;
+    border-radius:10px;
+    background-color:#1E1E1E;
+    box-shadow:0 4px 15px rgba(0,0,0,0.3);
+}
+
+.about{
+  padding:100px 0;
+}
+
+
+.img-box{
+  background:#2a2a2a;
+  padding:15px;
+  border-radius:15px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
+  transition:0.4s;
+}
+
+.img-box img{
+  width:100%;
+  border-radius:10px;
+}
+button:hover{
+    background:#45a049;
+    transform:translateY(-2px);
+}
+
+.img-box:hover{
+  transform:translateY(-10px);
+}
+
+
+.about h2{
+  font-size:40px;
+  font-weight:bold;
+  margin-bottom:20px;
+}
+
+.about h2 span{
+  color:#00bcd4;
+}
+
+
+.about p{
+  line-height:1.8;
+  margin-bottom:15px;
+}
+
+
+.btn-custom{
+  background:#00bcd4;
+  color:white;
+  padding:10px 25px;
+  border-radius:30px;
+  text-decoration:none;
+  display:inline-block;
+  margin-top:15px;
+  transition:0.3s;
+}
+
+.btn-custom:hover{
+  background:#0097a7;
+}
+.skills{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.skill-item{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  font-size:20px;
+  background:#2a2a2a;
+  padding:15px 20px;
+  border-radius:10px;
+  transition:0.3s;
+}
+
+.skill-item:hover{
+  transform:translateX(10px);
+  background:#333;
+}
+
+.skill-item i{
+  font-size:35px;
+}
+
+.html{ color:#e44d26; }
+.css{ color:#264de4; }
+.js{ color:#f0db4f; }
+.bootstrap{ color:#7952b3; }
+.about-section {
+  padding: 60px 20px;
+}
+.about-grid {
+  display:grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+  align-items: start;
+}
+.sticky-col { position: sticky; top: 100px; }
+.profile-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  overflow: hidden;
+}
+.profile-img-wrap {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: linear-gradient(135deg, #0d2a1e, #1e2e1e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.profile-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.profile-info { padding: 28px; }
+.profile-name { font-family:'Syne',sans-serif; font-size:1.4rem; font-weight:800; margin-bottom:4px; }
+.profile-role { color:var(--accent); font-size:0.88rem; font-weight:500; margin-bottom:20px; }
+.profile-detail { display:flex; align-items:center; gap:10px; margin-bottom:10px; font-size:0.87rem; color:var(--muted); }
+.profile-detail span:first-child { font-size:1rem; }
+.profile-detail strong { color:var(--text); }
+.download-btn {
+  display:flex; align-items:center; gap:8px; justify-content:center;
+  width:100%; margin-top:20px;
+  background:rgba(0,255,135,0.1); border:1px solid rgba(0,255,135,0.2);
+  color:var(--accent); padding:12px; border-radius:10px;
+  font-size:0.9rem; font-weight:600; text-decoration:none; transition:all 0.3s;
+}
+.download-btn:hover { background:rgba(0,255,135,0.2); color:var(--accent); }
+
+
+.about-blocks { display:flex; flex-direction:column; gap:40px; }
+.about-block { }
+.block-label { font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; color:var(--accent); margin-bottom:16px; }
+.about-block h3 { font-family:'Syne',sans-serif; font-size:1.8rem; font-weight:800; letter-spacing:-0.5px; margin-bottom:16px; }
+.about-block p { color:var(--muted); line-height:1.8; font-size:0.95rem; margin-bottom:14px; }
+.about-block p:last-child { margin-bottom:0; }
+#scrollTopBtn{
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    display: none;
+    z-index: 999;
+    transition: all 0.3s;
+}
+
+#scrollTopBtn:hover{
+    background: #00e07a;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,255,135,0.3);
+}
+html, body{
+  overflow-x: hidden;
+}
+
+footer{
+padding:32px 20px;
+border-top:1px solid var(--border);
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.footer-logo{
+font-weight:800;
+font-size:1rem;
+}
+
+.footer-logo span{
+color:var(--accent);
+}
+
+.footer-copy{
+font-size:0.82rem;
+color:var(--muted);
+}
+@media(max-width:992px){
+  .about-section{
+    padding: 40px 20px;
+  }
+    @media(max-width:575px){
+
+
+footer{
+flex-direction:column;
+gap:10px;
+text-align:center;
+}
+
+}
+
+  .about-grid{
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .sticky-col{
+    position: static; 
+  }
+}
+@media(max-width:576px){
+  .profile-info{
+    padding: 20px;
+  }
+
+  .profile-name{
+    font-size: 1.2rem;
+  }
+
+  .about-block h3{
+    font-size: 1.4rem;
+  }
+
+  .about-block p{
+    font-size: 0.9rem;
+  }@media(max-width:992px){
+  .profile-card{
+    max-width: 400px;
+    margin: auto;
+  }
+}
+}
+
+</style>
+</head>
+
+<body class="text-capitalize">
+<nav class="navbar navbar-expand-lg navbar-dark px-3 px-lg-5">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Marwan Nemery Portfolio</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+            data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" 
+            aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link " href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="about.html">About Me</a></li>
+        <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+<button id="scrollTopBtn">↑</button>
+<section class="about">
+  <div class="container justify-content-center">
+    <div class="row align-items-center g-5">
+
+     
+     <div class="col-lg-8 mx-auto text-center">
+        <h2>About <span>Me</span></h2>
+
+        <p>
+          I am a front-end developer who enjoys creating modern and responsive websites.
+        </p>
+
+        <p>
+          I work with HTML, CSS, Bootstrap, and JavaScript to build clean and user-friendly designs.
+        </p>
+
+        <p>
+          My goal is to improve my skills and create projects that make a real impact.
+        </p>
+
+        <a href="files/Portfolio_Documentation.docx" class="btn-custom">Download CV</a>
+      </div>
+      <!-- ............... -->
+      <div class="col-md-12 col-12 col-sm-12 col-lg-12 col-xl-12 col-xxl-12">
+
+  <h2 class="text-center">My <span style="color:#00bcd4;">Skills</span></h2>
+
+  <div class="skills mt-4">
+
+    <div class="skill-item">
+      <i class="bi bi-filetype-html html"></i>
+      <span>HTML</span>
+    </div>
+
+    <div class="skill-item">
+      <i class="bi bi-filetype-css css"></i>
+      <span>CSS</span>
+    </div>
+
+    <div class="skill-item">
+      <i class="bi bi-filetype-js js"></i>
+      <span>JavaScript</span>
+    </div>
+
+    <div class="skill-item">
+      <i class="bi bi-bootstrap bootstrap"></i>
+      <span>Bootstrap</span>
+    </div>
+
+  </div>
+
+</div>
+
+    </div>
+  </div>
+</section>
+<section>
+
+<section class="about-section">
+  <div class="about-grid">
+    <!-- STICKY PROFILE -->
+    <div class="sticky-col reveal">
+      <div class="profile-card">
+        <div class="profile-img-wrap">
+          <img src="image/5845872612586753669_121.jpg" alt="Marwan Nemery" onerror="this.style.display='none';">
+        </div>
+        <div class="profile-info">
+          <div class="profile-name">Marwan Nemery Kotb</div>
+          <div class="profile-role">Frontend Developer</div>
+          <div class="profile-detail"><span>📍</span> <span>Based in <strong>Egypt</strong></span></div>
+          <div class="profile-detail"><span>💼</span> <span><strong>Available</strong> for work</span></div>
+          <div class="profile-detail"><span>🌐</span> <span>English & Arabic</span></div>
+          <a href="files/Portfolio_Documentation.docx" class="download-btn">⬇ Download CV</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTENT BLOCKS -->
+    <div class="about-blocks">
+      <div class="about-block reveal">
+        <div class="block-label">Who I Am</div>
+        <h3>Crafting the digital world, one line at a time</h3>
+        <p>Hello! I'm Marwan Nemery Kotb — a passionate Frontend Web Developer with a love for creating engaging, responsive, and visually stunning web experiences.</p>
+        <p>I believe great design and clean code go hand in hand. My goal is to build interfaces that not only look beautiful but feel intuitive and natural to use. I'm constantly learning, pushing boundaries, and finding creative solutions to design challenges.</p>
+        <p>When I'm not coding, you'll find me exploring new design trends, experimenting with creative concepts, or looking for inspiration in the world around me.</p>
+      </div>
+
+      <div class="about-block reveal">
+        <div class="block-label">My Journey</div>
+        <h3>How I got here</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">2024 — Present</div>
+            <div class="timeline-title">Freelance Frontend Developer</div>
+            <div class="timeline-desc">Building websites and web apps for clients, focusing on responsive design and modern UI/UX principles.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2023</div>
+            <div class="timeline-title">Started Web Development Journey</div>
+            <div class="timeline-desc">Dove deep into HTML, CSS, and JavaScript. Built my first projects and fell in love with frontend development.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2022</div>
+            <div class="timeline-title">Discovered Design & Code</div>
+            <div class="timeline-desc">Began learning the fundamentals of web design and programming. Started with the basics and worked upward.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-block reveal">
+        <div class="block-label">Technical Skills</div>
+        <h3>Tools I work with</h3>
+        <div class="skills-tags">
+          <div class="skill-tag"><span>🌐</span> HTML5</div>
+          <div class="skill-tag"><span>🎨</span> CSS3</div>
+          <div class="skill-tag"><span>⚡</span> JavaScript</div>
+          <div class="skill-tag"><span>🚀</span> Bootstrap</div>
+          <div class="skill-tag"><span>📱</span> Responsive Design</div>
+          <div class="skill-tag"><span>🎭</span> CSS Animations</div>
+          <div class="skill-tag"><span>🔧</span> Git & GitHub</div>
+          <div class="skill-tag"><span>🖌️</span> Figma</div>
+          <div class="skill-tag"><span>🔍</span> SEO Basics</div>
+          <div class="skill-tag"><span>⚙️</span> VS Code</div>
+        </div>
+      </div>
+
+      <div class="about-block reveal">
+        <div class="block-label">My Values</div>
+        <h3>What drives me</h3>
+        <div class="values-grid">
+          <div class="value-card">
+            <div class="value-icon">✨</div>
+            <div class="value-name">Clean Code</div>
+            <div class="value-desc">Writing readable, maintainable code that stands the test of time.</div>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">📱</div>
+            <div class="value-name">Mobile First</div>
+            <div class="value-desc">Designing for every screen from the start, not as an afterthought.</div>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">🎯</div>
+            <div class="value-name">User Focus</div>
+            <div class="value-desc">Every decision is made with the end user's experience in mind.</div>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">🚀</div>
+            <div class="value-name">Always Learning</div>
+            <div class="value-desc">The web evolves fast — staying current is non-negotiable.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+
+<div class="footer-logo">M<span>.</span>Nemery</div>
+<div class="footer-copy">© 2026 Marwan Nemery — Frontend Developer</div>
+
+</footer>
+<script src="js/bootstrap.bundle.min.js"></script>
+<script>
+let btn = document.getElementById("scrollTopBtn");
+
+
+window.onscroll = function(){
+    if(document.documentElement.scrollTop > 200){
+        btn.style.display = "block";
+    }else{
+        btn.style.display = "none";
+    }
+};
+
+
+btn.onclick = function(){
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+};
+</script>
+</body>
+</html>

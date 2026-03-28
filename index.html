@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marwan Nemery Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/bootstrap.min.css">
+
+<style>
+
+:root {
+--bg: #0a0a0a;
+--bg2: #111111;
+--accent: #00ff87;
+--accent2: #00c4ff;
+--text: #f0f0f0;
+--muted: #888;
+--card: #161616;
+--border: rgba(255,255,255,0.07);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html,body{
+overflow-x:hidden;
+}
+
+body{
+background-color:#1E1E1E;
+font-family:'Poppins', sans-serif;
+color:white;
+min-height:100vh;
+}
+
+button:hover{
+background:#45a049;
+transform:translateY(-2px);
+}
+
+#navbar{
+margin:10px 0;
+border-radius:10px;
+background-color:#1E1E1E;
+box-shadow:0 4px 15px rgba(0,0,0,0.3);
+}
+
+h1{
+font-weight:700;
+margin-bottom:1rem;
+}
+
+h4{
+margin-bottom:1rem;
+color:#4CAF50;
+}
+
+p{
+line-height:1.6;
+margin-bottom:1.5rem;
+}
+
+.btn-success{
+background:#4CAF50;
+border:none;
+padding:10px 20px;
+border-radius:5px;
+transition:0.3s;
+}
+
+.btn-success:hover{
+background:#45a049;
+}
+
+#logo1,#logo2{
+width:50px;
+height:50px;
+margin-right:10px;
+}
+
+#img1{
+height:70vh;
+width:100%;
+max-width:500px;
+border-radius:70px;
+margin-top:10px;
+object-fit:cover;
+}
+
+#skills {
+background: var(--bg2);
+padding:80px 0;
+}
+
+.skills-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:24px;
+}
+
+.skill-card{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:16px;
+padding:32px;
+transition:all 0.3s;
+position:relative;
+overflow:hidden;
+}
+
+.skill-card:hover{
+border-color:rgba(0,255,135,0.2);
+transform:translateY(-4px);
+box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+.skill-icon{
+font-size:2rem;
+margin-bottom:16px;
+}
+
+.skill-name{
+font-size:1.1rem;
+font-weight:700;
+margin-bottom:8px;
+}
+
+.skill-desc{
+font-size:0.88rem;
+color:var(--muted);
+line-height:1.6;
+margin-bottom:20px;
+}
+
+.skill-bar-wrap{
+background:rgba(255,255,255,0.06);
+border-radius:100px;
+height:4px;
+overflow:hidden;
+}
+
+.skill-bar{
+height:100%;
+border-radius:100px;
+background:linear-gradient(90deg,var(--accent),var(--accent2));
+transition:width 1.5s ease;
+width:0;
+}
+
+#contact-strip{
+background:var(--bg2);
+padding:80px 20px;
+text-align:center;
+}
+
+.contact-strip-inner{
+max-width:600px;
+margin:auto;
+}
+
+.contact-strip-inner h2{
+font-size:clamp(2rem,4vw,3rem);
+font-weight:800;
+margin-bottom:16px;
+}
+
+.contact-strip-inner p{
+color:var(--muted);
+margin-bottom:36px;
+}
+
+.social-row{
+display:flex;
+justify-content:center;
+gap:16px;
+margin-top:32px;
+flex-wrap:wrap;
+}
+
+.social-btn{
+width:48px;
+height:48px;
+border-radius:12px;
+background:var(--card);
+border:1px solid var(--border);
+display:flex;
+align-items:center;
+justify-content:center;
+text-decoration:none;
+color:var(--muted);
+font-size:1.2rem;
+transition:all 0.3s;
+}
+
+.social-btn:hover{
+background:rgba(0,255,135,0.1);
+border-color:rgba(0,255,135,0.3);
+color:var(--accent);
+transform:translateY(-3px);
+}
+
+.btn-primary-cta{
+display:inline-block;
+padding:14px 32px;
+background:linear-gradient(135deg,var(--accent),var(--accent2));
+color:#000;
+font-weight:600;
+border-radius:50px;
+text-decoration:none;
+transition:all 0.3s;
+}
+
+footer{
+padding:32px 20px;
+border-top:1px solid var(--border);
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.footer-logo{
+font-weight:800;
+font-size:1rem;
+}
+
+.footer-logo span{
+color:var(--accent);
+}
+
+.footer-copy{
+font-size:0.82rem;
+color:var(--muted);
+}
+
+@media(max-width:991px){
+
+h1{
+font-size:2rem;
+}
+
+#img1{
+margin-top:30px;
+max-width:400px;
+border-radius:50px;
+}
+
+}
+
+@media(max-width:575px){
+
+#logo1,#logo2{
+width:40px;
+height:40px;
+margin-right:5px;
+}
+
+.btn-success{
+width:100%;
+margin-bottom:10px;
+}
+
+footer{
+flex-direction:column;
+gap:10px;
+text-align:center;
+}
+
+}
+#scrollTopBtn{
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    display: none;
+    z-index: 999;
+    transition: all 0.3s;
+}
+
+#scrollTopBtn:hover{
+    background: #00e07a;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,255,135,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark px-lg-5 px-3" id="navbar">
+<div class="container-fluid">
+
+<a class="navbar-brand" href="#">Marwan Nemery Portfolio</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navbarNav">
+
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link active" href="index.html">home</a></li>
+<li class="nav-item"><a class="nav-link" href="about.html">About Me</a></li>
+<li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+</ul>
+
+</div>
+</div>
+</nav>
+<button id="scrollTopBtn">↑</button>
+
+<div class="container py-5">
+
+<div class="row align-items-center">
+
+<div class="col-lg-6 mb-4 mb-lg-0">
+
+<h1>Hi, I'm Marwan Nemery</h1>
+<h4>Frontend Developer</h4>
+
+<p>
+Welcome to my web portfolio! I am Marwan Nemery Kotb, a Front-End Web Developer with a passion for creating engaging and responsive web experiences. With expertise in HTML, CSS, JavaScript, and Bootstrap.
+</p>
+
+<a class="btn btn-success" href="contact.html">Contact Me</a>
+
+
+</div>
+
+<div class="col-lg-6 text-center">
+<img src="image/5845872612586753669_121.jpg" id="img1" class="img-fluid">
+</div>
+
+</div>
+</div>
+
+<hr class="bg-success w-75">
+
+<!-- skills -->
+<section id="skills">
+
+<div class="container">
+
+<h2 class="text-center mb-5">My Skills</h2>
+
+<div class="skills-grid">
+
+<div class="skill-card">
+<div class="skill-icon">🎨</div>
+<div class="skill-name">HTML & CSS</div>
+<div class="skill-desc">Building semantic, accessible markup.</div>
+<div class="skill-bar-wrap"><div class="skill-bar" data-width="95"></div></div>
+</div>
+
+<div class="skill-card">
+<div class="skill-icon">⚡</div>
+<div class="skill-name">JavaScript</div>
+<div class="skill-desc">Interactive UI and DOM manipulation.</div>
+<div class="skill-bar-wrap"><div class="skill-bar" data-width="85"></div></div>
+</div>
+
+<div class="skill-card">
+<div class="skill-icon">🚀</div>
+<div class="skill-name">Bootstrap</div>
+<div class="skill-desc">Responsive layouts with Bootstrap.</div>
+<div class="skill-bar-wrap"><div class="skill-bar" data-width="90"></div></div>
+</div>
+<div class="skill-card">
+<div class="skill-icon">📱</div>
+<div class="skill-name">Responsive Design</div>
+<div class="skill-desc">Crafting mobile-first experiences that look great on every screen size and device.</div>
+<div class="skill-bar-wrap"><div class="skill-bar" data-width="90"></div></div>
+</div>
+
+<div class="skill-card">
+<div class="skill-icon">🔧</div>
+<div class="skill-name">Git & Tools</div>
+<div class="skill-desc">Version control with Git, working with modern dev tools and optimizing workflows</div>
+<div class="skill-bar-wrap"><div class="skill-bar" data-width="90"></div></div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="contact-strip">
+
+<div class="contact-strip-inner">
+
+<h2>Got a project in mind?</h2>
+
+<p>I'm always open to new opportunities, collaborations, and interesting projects.</p>
+
+<a href="contact.html" class="btn-primary-cta">Start a Conversation →</a>
+
+<div class="social-row">
+<a href="https://www.instagram.com/marwannmery?igsh=ZHl2MWwzeGNvcTB3" class="social-btn">📸</a>
+<a href="https://www.linkedin.com/in/marwan-nemery-401a093b5?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="social-btn">💼</a>
+<a href="https://github.com/marwannemery55-ui" class="social-btn">💻</a>
+<a href="#" class="social-btn">✉️</a>
+</div>
+
+</div>
+</section>
+
+<footer>
+
+<div class="footer-logo">M<span>.</span>Nemery</div>
+<div class="footer-copy">© 2026 Marwan Nemery — Frontend Developer</div>
+
+</footer>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+
+<script>
+const barObserver = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+const bar = entry.target;
+const w = bar.getAttribute('data-width');
+setTimeout(() => bar.style.width = w + '%', 300);
+barObserver.unobserve(bar);
+}
+});
+},{threshold:0.3});
+
+document.querySelectorAll('.skill-bar').forEach(bar => barObserver.observe(bar));
+
+let btn = document.getElementById("scrollTopBtn");
+
+
+window.onscroll = function(){
+    if(document.documentElement.scrollTop > 200){
+        btn.style.display = "block";
+    }else{
+        btn.style.display = "none";
+    }
+};
+
+
+btn.onclick = function(){
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+};
+
+</script>
+
+</body>
+</html>

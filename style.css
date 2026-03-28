@@ -1,0 +1,27 @@
+*{
+    margin: 0px;
+    box-sizing: border-box;
+    padding: 0px;}
+  
+
+body{
+    /* background:linear-gradient(135deg,#667eea,#764ba2); */
+
+  background-color: #1E1E1E;
+    height: 100vh;
+     font-family: 'Poppins', sans-serif;
+     color: white;
+}
+#navbar{
+  background-color: #1E1E1E ;
+}
+#logo1{
+    width: 50px;
+}
+#logo2{
+    width: 50px;
+}
+#img1{width:500px ;
+height: 60vh;
+border-radius: 70px;
+}
